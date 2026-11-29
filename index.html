@@ -229,7 +229,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   // ================= NỘI DUNG — sửa ở đây =================
   const AGE = 25; // sinh năm 2001 → tròn 25 tuổi trong năm 2026
   const MEMORIES = [
-    {img:'anh/1.jpg', cap:'Lần đầu', date:'Ngày đầu tiên', title:'Lần đầu gặp nhau', text:'Hôm ấy anh chẳng nhớ trời nắng hay mưa, chỉ nhớ nụ cười của em.'},
+    {img:'anh/1.jpg', pos:'24% 50%', cap:'Lần đầu', date:'Ngày đầu tiên', title:'Lần đầu gặp nhau', text:'Hôm ấy anh chẳng nhớ trời nắng hay mưa, chỉ nhớ nụ cười của em.'},
     {img:'anh/2.jpg', cap:'Buổi hẹn đầu', date:'Vài tuần sau', title:'Buổi hẹn hò đầu tiên', text:'Anh hồi hộp đến mức gọi nhầm món, còn em thì cười suốt buổi.'},
     {img:'anh/3.jpg', cap:'Đi chơi xa', date:'Chuyến đi đầu tiên', title:'Lần đầu đi xa cùng nhau', text:'Đi đâu không quan trọng, quan trọng là có em ngồi phía sau.'},
     {img:'anh/4.jpg', cap:'Bình yên', date:'Một ngày bình thường', title:'Những ngày bình yên', text:'Cùng nấu một bữa cơm, cùng xem một bộ phim — vậy là đủ.'},
@@ -371,7 +371,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   $('timeline').innerHTML=MEMORIES.map((m,i)=>`
     <div class="mem">
       <button class="pol" style="--tilt:${i%2?2.5:-2.5}deg" data-i="${i}" aria-label="Xem lớn: ${esc(m.title)}">
-        <img src="${esc(m.img)}" alt="${esc(m.title)}">
+        <img src="${esc(m.img)}" alt="${esc(m.title)}"${m.pos?` style="object-position:${esc(m.pos)}"`:''}>
         <span class="cap">${esc(m.cap)}</span>
       </button>
       <div class="story">
