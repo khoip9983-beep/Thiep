@@ -3,140 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sinh nhật Quỳnh</title>
+<title>Sinh nhật Quỳnh 🎂</title>
+<meta name="theme-color" content="#ffe8ee">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khoip9983-beep.github.io/Thiep/">
 <meta property="og:title" content="Chúc mừng sinh nhật Quỳnh 🎂">
-<meta property="og:description" content="Một món quà nhỏ dành riêng cho em">
+<meta property="og:description" content="Một món quà nhỏ anh làm riêng cho em. Mở ra và thổi nến nhé!">
+<meta property="og:image" content="https://khoip9983-beep.github.io/Thiep/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@1,600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ngọt ngào, riêng tư, một món quà của người yêu
-   IDEA: chiếc bánh kem thật — ước rồi thổi nến, sau đó mở cuốn album của hai đứa
-   PICTURE: bánh kem hai tầng với nến số tuổi, rồi các tấm ảnh polaroid kẹp trên dây
-   COLOUR and TYPE: hồng phấn làm nền, đỏ dâu làm chủ đạo, vàng ánh nến nhấn; Dancing Script + Be Vietnam Pro
-   LAYOUT: màn đầu là bánh kem, cuộn xuống là thư, dòng thời gian ảnh, lời kết */
-:root{color-scheme:light dark;--bg:light-dark(#fff0f3,#2a0f18);--bg2:light-dark(#ffe1e8,#3a1422);--ink:light-dark(#4a1426,#ffe6ec);--soft:light-dark(#8a4a5c,#e3b3c1);--berry:light-dark(#c2245a,#ff6f98);--gold:#ffb703;--paper:light-dark(#fffaf6,#3f1a27);--line:light-dark(#f3b8c7,#7a3550)}
+/* VOICE: ngọt ngào, riêng tư — món quà người yêu tự tay làm
+   IDEA: một buổi tiệc nhỏ: dây cờ, ánh đèn, bánh kem để ước và thổi nến, rồi mở cuốn album của hai đứa
+   PICTURE: bánh kem hai tầng với nến số tuổi dưới dây cờ; sau đó các tấm polaroid kẹp trên sợi dây tim
+   COLOUR and TYPE: hồng phấn làm nền, đỏ dâu chủ đạo, vàng ánh nến nhấn; Dancing Script + Be Vietnam Pro
+   LAYOUT: màn đầu là bánh kem; cuộn xuống: thư tay, dòng thời gian ảnh, lời kết */
+:root{color-scheme:light dark;--bg:light-dark(#fff0f3,#260d16);--bg2:light-dark(#ffe1e8,#35111f);--ink:light-dark(#4a1426,#ffe6ec);--soft:light-dark(#8a4a5c,#e3b3c1);--berry:light-dark(#c2245a,#ff6f98);--gold:#ffb703;--paper:light-dark(#fffaf6,#3a1825);--line:light-dark(#f3c3cf,#5e2a3e);--shadow:light-dark(rgba(120,30,60,.14),rgba(0,0,0,.45))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(40px,7vw,80px) max(5vw,18px)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(48px,8vw,96px) max(5vw,18px)}
 .wrap{max-width:760px;margin:0 auto}
-.script{font-family:"Dancing Script",cursive;font-weight:700}
-#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
-.bit{position:absolute;top:-30px;animation:fall linear forwards}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.bit{position:absolute;top:-40px;animation:fall linear forwards;will-change:transform}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 
-/* Màn mở đầu */
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(90% 60% at 50% 30%,var(--bg2),var(--bg));position:relative}
-.hero .to{font-size:15px;color:var(--soft);margin:0}
-.hero h1{font:700 clamp(44px,12vw,76px)/1 "Dancing Script",cursive;color:var(--berry);margin:6px 0 4px;text-wrap:balance}
-.hero .wish{font-size:16px;color:var(--soft);margin:0 0 10px;min-height:1.6em;transition:opacity .4s}
-.cake{width:min(78vw,320px);height:auto;display:block;margin:6px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.flame{transform-origin:50% 100%;animation:flick .25s ease-in-out infinite alternate}
-@keyframes flick{to{transform:scale(.9,1.08) rotate(2deg)}}
-.out .flame{opacity:0;transition:opacity .25s;animation:none}
+/* ===== Màn mở đầu ===== */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:90px 18px 40px;background:radial-gradient(80% 55% at 50% 38%,var(--bg2),var(--bg))}
+.bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:drift var(--t) ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(var(--mx),var(--my))}}
+.bunting{position:absolute;top:0;left:0;width:100%;height:84px;pointer-events:none}
+.bunting .flag{transform-box:fill-box;transform-origin:50% 0;animation:wave 3s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(5deg)}}
+.hero .to{font-size:15px;color:var(--soft);margin:0;position:relative}
+.hero h1{font:700 clamp(46px,12vw,82px)/1.05 "Dancing Script",cursive;color:var(--berry);margin:4px 0 6px;text-wrap:balance;position:relative}
+.hero .wish{font-size:16px;color:var(--soft);margin:0 0 8px;min-height:1.6em;max-width:30ch;transition:opacity .4s;position:relative}
+.cake{width:min(76vw,320px);height:auto;display:block;margin:4px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;filter:drop-shadow(0 18px 24px var(--shadow))}
+.cake:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:12px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .22s ease-in-out infinite alternate}
+.glow{transform-box:fill-box;transform-origin:50% 50%;animation:pulse 1.4s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.88,1.1) rotate(3deg)}}
+@keyframes pulse{to{transform:scale(1.15);opacity:.75}}
+.wind .flame{animation-duration:.08s}
+.out .flame,.out .glow{opacity:0;transition:opacity .25s;animation:none}
 .smoke{opacity:0}
-.out .smoke{animation:smoke 1.6s ease-out forwards}
-@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px) scale(1.6)}}
-.blow{margin-top:18px;min-height:48px;padding:0 28px;border-radius:999px;border:0;background:var(--berry);color:#fff;font:600 16px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(194,36,90,.3)}
-.blow:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.big{display:none;margin-top:6px}
-.done .big{display:block;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
-.done .blow{display:none}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-.big .age{font:italic 600 clamp(20px,5vw,26px)/1.2 "Playfair Display",serif;color:var(--ink)}
-.down{display:inline-block;margin-top:18px;color:var(--berry);font-size:15px;text-decoration:none;animation:bob 1.6s ease-in-out infinite}
+.out .smoke{transform-box:fill-box;transform-origin:50% 50%;animation:smoke 1.8s ease-out forwards}
+@keyframes smoke{0%{opacity:.6;transform:translateY(0)}100%{opacity:0;transform:translateY(-46px) scale(1.8)}}
+.actions{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;position:relative}
+.blow{min-height:50px;padding:0 30px;border-radius:999px;border:0;background:var(--berry);color:#fff;font:600 16px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(194,36,90,.32);transition:transform .15s}
+.blow:active{transform:scale(.96)}
+.mic{min-height:44px;background:none;border:0;color:var(--berry);font:500 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mic-msg{font-size:14px;color:var(--soft);min-height:1.4em;margin:0;max-width:32ch}
+.blow:focus-visible,.mic:focus-visible,.btn:focus-visible,.music:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.big{display:none;margin-top:10px;position:relative}
+.done .big{display:block;animation:pop .8s cubic-bezier(.2,1.5,.4,1)}
+.done .actions{display:none}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.big .age{font:italic 600 clamp(22px,5.4vw,30px)/1.25 "Playfair Display",serif;color:var(--ink)}
+.big .age b{color:var(--berry);font-weight:600}
+.down{display:inline-flex;align-items:center;gap:6px;margin-top:18px;min-height:44px;color:var(--berry);font-size:15px;font-weight:500;text-decoration:none;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
-
 .locked{display:none}
 
-/* Lá thư */
-.letter{background:var(--paper);border-radius:6px;padding:clamp(26px,5vw,48px);box-shadow:0 18px 40px rgba(120,30,60,.12);position:relative;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 18px}
-.letter::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,183,3,.55);border-radius:3px}
-.letter h2{font:700 clamp(32px,7vw,44px)/1.1 "Dancing Script",cursive;color:var(--berry);margin:0 0 12px}
-.letter p{margin:0 0 14px;font-size:17px;line-height:32px}
-.sign{text-align:right;font:700 28px "Dancing Script",cursive;color:var(--berry);margin:8px 0 0}
+/* ===== Lá thư ===== */
+.letter{background-color:var(--paper);border-radius:4px;padding:40px clamp(22px,5vw,52px) 36px;box-shadow:0 24px 50px var(--shadow);position:relative;background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-position:0 39px;transform:rotate(-.6deg)}
+.letter::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,183,3,.5);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.letter h2{font:700 clamp(32px,7vw,44px)/32px "Dancing Script",cursive;color:var(--berry);margin:0 0 32px;padding-top:6px}
+.letter p{margin:0 0 32px;font-size:17px;line-height:32px}
+.letter .rv{opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s}
+.letter.in .rv{opacity:1;transform:none}
+.letter.in .rv:nth-child(2){transition-delay:.3s}.letter.in .rv:nth-child(3){transition-delay:1s}.letter.in .rv:nth-child(4){transition-delay:1.7s}.letter.in .rv:nth-child(5){transition-delay:2.4s}
+.sign{text-align:right;font:700 30px/32px "Dancing Script",cursive;color:var(--berry);margin:0!important}
 
-/* Dòng thời gian ảnh */
-.sec-title{font:700 clamp(34px,8vw,48px)/1.1 "Dancing Script",cursive;color:var(--berry);text-align:center;margin:0 0 6px}
-.sec-sub{text-align:center;color:var(--soft);margin:0 0 36px}
-.timeline{position:relative;display:grid;gap:44px}
+/* ===== Dòng thời gian ===== */
+.sec-title{font:700 clamp(36px,8vw,52px)/1.1 "Dancing Script",cursive;color:var(--berry);text-align:center;margin:0 0 6px}
+.sec-sub{text-align:center;color:var(--soft);margin:0 0 44px}
+.timeline{position:relative;display:grid;gap:56px}
 .timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--line)}
-.mem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.mem{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
 .mem.in{opacity:1;transform:none}
-.mem::after{content:"❤";position:absolute;left:50%;transform:translate(-50%,0);color:var(--berry);font-size:18px;background:var(--bg);padding:4px 0}
-.mem{position:relative}
+.mem::after{content:"❤";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--berry);font-size:18px;background:var(--bg);padding:4px 0;line-height:1}
 .mem:nth-child(even) .pol{order:2}
-.pol{background:#fff;padding:12px 12px 46px;box-shadow:0 14px 30px rgba(90,20,40,.18);transform:rotate(var(--tilt));position:relative;margin:0}
-.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(3deg);background:rgba(255,200,215,.8)}
+.pol{display:block;background:#fff;padding:12px 12px 50px;box-shadow:0 16px 34px var(--shadow);transform:rotate(var(--tilt));position:relative;margin:0;border:0;cursor:zoom-in;transition:transform .35s;font:inherit;text-align:center;width:100%}
+.pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.02)}
+.pol:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.pol::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:24px;transform:translateX(-50%) rotate(3deg);background:rgba(255,190,208,.85);z-index:1}
 .pol img,.pol .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f4dbe2}
-.pol .ph{display:grid;place-items:center;text-align:center;color:#b0667d;font-size:14px;background:linear-gradient(150deg,#ffd6e0,#ffeacc)}
-.pol figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:700 20px "Dancing Script",cursive;color:#6b2a3d}
-.story .date{display:inline-block;font-size:13px;font-weight:600;color:var(--berry);background:var(--bg2);border-radius:999px;padding:3px 12px}
-.story h3{font:italic 600 24px/1.2 "Playfair Display",serif;margin:10px 0 8px;color:var(--ink)}
+.pol .ph{display:grid;place-items:center;color:#b0667d;font-size:14px;line-height:1.5;background:linear-gradient(150deg,#ffd6e0,#ffeacc)}
+.pol .ph b{display:block;font:700 26px "Dancing Script",cursive;color:#c2245a}
+.pol .cap{position:absolute;left:0;right:0;bottom:12px;font:700 22px/1 "Dancing Script",cursive;color:#6b2a3d}
+.story .date{display:inline-block;font-size:13px;font-weight:600;color:var(--berry);background:var(--bg2);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.story h3{font:italic 600 clamp(22px,4vw,26px)/1.2 "Playfair Display",serif;margin:12px 0 8px;color:var(--ink)}
 .story p{margin:0;color:var(--soft)}
 
-/* Kết */
-.end{text-align:center;background:var(--bg2)}
-.end h2{font:700 clamp(46px,12vw,80px)/1 "Dancing Script",cursive;color:var(--berry);margin:0 0 10px}
-.end p{max-width:520px;margin:0 auto 22px;color:var(--soft)}
+/* ===== Kết ===== */
+.end{text-align:center;background:var(--bg2);position:relative;overflow:hidden}
+.end .wrap{position:relative}
+.end h2{font:700 clamp(50px,13vw,88px)/1 "Dancing Script",cursive;color:var(--berry);margin:0 0 14px}
+.end p{max-width:520px;margin:0 auto 26px;color:var(--soft);font-size:17px}
+.rise{position:absolute;bottom:-30px;color:var(--berry);opacity:0;animation:rise var(--t) linear infinite;animation-delay:var(--d);pointer-events:none}
+@keyframes rise{10%{opacity:.35}90%{opacity:.25}to{transform:translateY(-110vh) translateX(var(--mx));opacity:0}}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid var(--berry);background:var(--berry);color:#fff;font:600 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.btn{min-height:46px;padding:0 24px;border-radius:999px;border:1.5px solid var(--berry);background:var(--berry);color:#fff;font:600 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--berry)}
-.note{font-size:13px;color:var(--soft);text-align:center;margin:28px 0 0;opacity:.8}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:30px 0 0;opacity:.8}
+
+/* ===== Nút nhạc ===== */
+.music{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:55;width:52px;height:52px;border-radius:50%;border:0;background:var(--berry);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgba(194,36,90,.35);display:none;place-items:center}
+.music.show{display:grid}
+.music.on{animation:spin 4s linear infinite}
+.music:not(.on)::after{content:"";position:absolute;width:30px;height:2.5px;background:#fff;transform:rotate(-45deg);border-radius:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Xem ảnh lớn ===== */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(30,8,16,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-width:min(92vw,900px);max-height:76vh;border:10px solid #fff;border-bottom-width:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:contain;background:#fff}
+.lb p{color:#ffe6ec;margin:14px 0 0;text-align:center;max-width:600px}
+.lb p b{font:700 26px "Dancing Script",cursive;color:#ff9fbb;display:block}
+.lb .x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
 
 @media(max-width:640px){
   .timeline::before{left:14px}
-  .mem{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:38px}
-  .mem::after{left:14px}
+  .mem{grid-template-columns:minmax(0,1fr);gap:20px;padding-left:40px}
+  .mem::after{left:14px;top:22px}
   .mem:nth-child(even) .pol{order:0}
+  .letter{transform:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.mem{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition-duration:.01s!important}.mem,.letter .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div id="fx" aria-hidden="true"></div>
 
 <header class="hero" id="hero">
+  <svg class="bunting" id="bunting" viewBox="0 0 1000 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <p class="to">Gửi em yêu của anh</p>
-  <h1 id="name">Trịnh Thúy Quỳnh</h1>
-  <p class="wish" id="wish">Nhắm mắt, ước một điều thật đẹp, rồi thổi nến nhé ✨</p>
+  <h1>Trịnh Thúy Quỳnh</h1>
+  <p class="wish" id="wish">Nhắm mắt lại, ước một điều thật đẹp, rồi thổi nến nhé ✨</p>
   <svg class="cake" id="cake" viewBox="0 0 300 300" role="button" tabindex="0" aria-label="Chạm để thổi nến">
     <defs>
-      <linearGradient id="t1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset="1" stop-color="#f7a8bb"/></linearGradient>
-      <linearGradient id="t2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff5ef"/><stop offset="1" stop-color="#f6dccd"/></linearGradient>
-      <radialGradient id="glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".8"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+      <linearGradient id="t1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset="1" stop-color="#f29ab0"/></linearGradient>
+      <linearGradient id="t2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff8f2"/><stop offset="1" stop-color="#f3d6c6"/></linearGradient>
+      <linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".85"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
     </defs>
-    <ellipse cx="150" cy="282" rx="132" ry="12" fill="#000" opacity=".08"/>
-    <ellipse cx="150" cy="272" rx="128" ry="14" fill="#e9e2e4"/>
-    <!-- tầng dưới -->
+    <ellipse cx="150" cy="276" rx="136" ry="15" fill="#f0e6e9"/>
+    <ellipse cx="150" cy="272" rx="128" ry="12" fill="#fff"/>
     <path d="M40 190 h220 v72 a110 14 0 0 1 -220 0z" fill="url(#t1)"/>
-    <ellipse cx="150" cy="190" rx="110" ry="14" fill="#ffe0e8"/>
-    <path d="M40 192 q14 22 27 0 q14 22 27 0 q14 22 27 0 q14 22 27 0 q14 22 27 0 q14 22 27 0 q14 22 27 0 q14 22 31 0" fill="#fff" opacity=".9"/>
-    <g fill="#c2245a"><circle cx="70" cy="240" r="5"/><circle cx="115" cy="248" r="5"/><circle cx="160" cy="250" r="5"/><circle cx="205" cy="246" r="5"/><circle cx="240" cy="238" r="5"/></g>
-    <!-- tầng trên -->
+    <path d="M40 190 h220 v72 a110 14 0 0 1 -220 0z" fill="url(#side)"/>
+    <ellipse cx="150" cy="190" rx="110" ry="14" fill="#ffe3ea"/>
+    <path d="M40 192 q14 24 27 0 q14 24 27 0 q14 24 27 0 q14 24 27 0 q14 24 27 0 q14 24 27 0 q14 24 27 0 q14 24 31 0" fill="#fff"/>
+    <g fill="#c2245a"><circle cx="68" cy="236" r="5"/><circle cx="112" cy="246" r="5"/><circle cx="158" cy="249" r="5"/><circle cx="204" cy="245" r="5"/><circle cx="240" cy="234" r="5"/></g>
+    <g fill="#fff" opacity=".8"><circle cx="66" cy="234" r="1.6"/><circle cx="110" cy="244" r="1.6"/><circle cx="156" cy="247" r="1.6"/><circle cx="202" cy="243" r="1.6"/><circle cx="238" cy="232" r="1.6"/></g>
     <path d="M75 132 h150 v56 a75 11 0 0 1 -150 0z" fill="url(#t2)"/>
+    <path d="M75 132 h150 v56 a75 11 0 0 1 -150 0z" fill="url(#side)"/>
     <ellipse cx="150" cy="132" rx="75" ry="11" fill="#fff"/>
-    <path d="M75 134 q12 18 25 0 q12 18 25 0 q12 18 25 0 q12 18 25 0 q12 18 25 0 q12 18 25 0" fill="#f7a8bb"/>
-    <g fill="#e63968"><path d="M110 128 a7 7 0 0 1 10 -4 a7 7 0 0 1 10 4 l-10 10z"/><path d="M170 128 a7 7 0 0 1 10 -4 a7 7 0 0 1 10 4 l-10 10z"/></g>
-    <!-- nến số tuổi -->
+    <path d="M75 134 q12.5 20 25 0 q12.5 20 25 0 q12.5 20 25 0 q12.5 20 25 0 q12.5 20 25 0 q12.5 20 25 0" fill="#f7a8bb"/>
+    <g fill="#e63968"><path d="M96 168 a6 6 0 0 1 9 -3 a6 6 0 0 1 9 3 l-9 9z"/><path d="M141 172 a6 6 0 0 1 9 -3 a6 6 0 0 1 9 3 l-9 9z"/><path d="M186 168 a6 6 0 0 1 9 -3 a6 6 0 0 1 9 3 l-9 9z"/></g>
     <g id="candles"></g>
   </svg>
-  <button class="blow" id="blow">Thổi nến 🎂</button>
+  <div class="actions">
+    <button class="blow" id="blow">Thổi nến 🎂</button>
+    <button class="mic" id="mic">🎤 Hoặc thổi thật vào micro</button>
+    <p class="mic-msg" id="micMsg" aria-live="polite"></p>
+  </div>
   <div class="big">
-    <div class="age" id="ageLine">Chúc mừng sinh nhật tuổi 25!</div>
-    <a class="down" href="#thu">Kéo xuống, anh có điều muốn nói ↓</a>
+    <div class="age">Chúc mừng sinh nhật <b id="ageNum">tuổi 25</b>!</div>
+    <a class="down" href="#thu">Anh có đôi lời muốn nói <span aria-hidden="true">↓</span></a>
   </div>
 </header>
 
 <div id="rest" class="locked">
   <section class="band" id="thu">
     <div class="wrap">
-      <article class="letter">
-        <h2>Gửi Quỳnh của anh,</h2>
-        <p>Chúc mừng sinh nhật em! Hôm nay là ngày của em, nên anh chỉ mong em được cười thật nhiều, được ăn thật ngon và được yêu thương thật trọn vẹn.</p>
-        <p>Cảm ơn em vì đã đến bên anh, vì những ngày bình thường bỗng trở nên đặc biệt chỉ vì có em. Tuổi mới, chúc em luôn khoẻ mạnh, xinh đẹp, bình an và thực hiện được mọi điều em ấp ủ.</p>
-        <p>Còn anh, anh chỉ ước được tiếp tục nắm tay em đi qua thật nhiều mùa sinh nhật nữa.</p>
-        <p class="sign">Yêu em, Anh ❤</p>
+      <article class="letter" id="letter">
+        <h2 class="rv">Gửi Quỳnh của anh,</h2>
+        <p class="rv">Chúc mừng sinh nhật em! Hôm nay là ngày của em, nên anh chỉ mong em được cười thật nhiều, được ăn thật ngon và được yêu thương thật trọn vẹn.</p>
+        <p class="rv">Cảm ơn em vì đã đến bên anh, vì những ngày bình thường bỗng trở nên đặc biệt chỉ vì có em. Tuổi mới, chúc em luôn khoẻ mạnh, xinh đẹp, bình an và thực hiện được mọi điều em ấp ủ.</p>
+        <p class="rv">Còn anh, anh chỉ ước được tiếp tục nắm tay em đi qua thật nhiều mùa sinh nhật nữa.</p>
+        <p class="rv sign">Yêu em, Anh ❤</p>
       </article>
     </div>
   </section>
@@ -144,12 +197,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   <section class="band" id="chuyen">
     <div class="wrap">
       <h2 class="sec-title">Chuyện của chúng mình</h2>
-      <p class="sec-sub">Những khoảnh khắc anh muốn giữ mãi</p>
+      <p class="sec-sub">Những khoảnh khắc anh muốn giữ mãi. Chạm vào ảnh để xem lớn.</p>
       <div class="timeline" id="timeline"></div>
     </div>
   </section>
 
   <section class="band end" id="ket">
+    <div id="rising" aria-hidden="true"></div>
     <div class="wrap">
       <h2>Yêu em nhiều!</h2>
       <p>Cảm ơn em vì tất cả. Sinh nhật vui vẻ nhé, cô gái của anh.</p>
@@ -162,78 +216,164 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   </section>
 </div>
 
+<button class="music" id="music" aria-label="Bật/tắt nhạc">♪</button>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+  <button class="x" id="lbx" aria-label="Đóng">×</button>
+  <img id="lbimg" alt="">
+  <p id="lbcap"></p>
+</div>
+
 <script>
 {
-  // ===== Thông tin chính — sửa ở đây =====
+  // ================= NỘI DUNG — sửa ở đây =================
   const AGE = 25; // sinh năm 2001 → tròn 25 tuổi trong năm 2026
   const MEMORIES = [
     {img:'anh/1.jpg', cap:'Lần đầu', date:'Ngày đầu tiên', title:'Lần đầu gặp nhau', text:'Hôm ấy anh chẳng nhớ trời nắng hay mưa, chỉ nhớ nụ cười của em.'},
     {img:'anh/2.jpg', cap:'Buổi hẹn đầu', date:'Vài tuần sau', title:'Buổi hẹn hò đầu tiên', text:'Anh hồi hộp đến mức gọi nhầm món, còn em thì cười suốt buổi.'},
     {img:'anh/3.jpg', cap:'Đi chơi xa', date:'Chuyến đi đầu tiên', title:'Lần đầu đi xa cùng nhau', text:'Đi đâu không quan trọng, quan trọng là có em ngồi phía sau.'},
-    {img:'anh/4.jpg', cap:'Kỷ niệm', date:'Một ngày bình thường', title:'Những ngày bình yên', text:'Cùng nấu một bữa cơm, cùng xem một bộ phim — vậy là đủ.'},
+    {img:'anh/4.jpg', cap:'Bình yên', date:'Một ngày bình thường', title:'Những ngày bình yên', text:'Cùng nấu một bữa cơm, cùng xem một bộ phim — vậy là đủ.'},
     {img:'anh/5.jpg', cap:'Hôm nay', date:'Sinh nhật tuổi 25', title:'Và hôm nay', text:'Thêm một tuổi mới, và anh vẫn ở đây, bên em.'}
   ];
-  // ========================================
+  // ========================================================
 
   const $=id=>document.getElementById(id);
   const fx=$('fx'),hero=$('hero'),cake=$('cake'),rest=$('rest');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('ageLine').textContent='Chúc mừng sinh nhật tuổi '+AGE+'!';
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('ageNum').textContent='tuổi '+AGE;
 
-  // Nến số tuổi
+  // ---- Dây cờ ----
+  const cols=['#c2245a','#ffb703','#f7a8bb','#ffffff','#e63968','#ffd6e0'];
+  let flags='';
+  for(let i=0;i<25;i++){
+    const x=i*40+6, t=(x+16)/1000, y=10+4*t*(1-t)*28;
+    flags+=`<path class="flag" style="animation-delay:${(i%5)*.3}s" d="M${x} ${y.toFixed(1)} l32 0 l-16 30z" fill="${cols[i%cols.length]}" stroke="rgba(0,0,0,.08)"/>`;
+  }
+  $('bunting').innerHTML=`<path d="M0 10 Q500 66 1000 10" fill="none" stroke="#b7798a" stroke-width="1.5"/>`+flags;
+
+  // ---- Ánh đèn mờ ----
+  for(let i=0;i<14;i++){
+    const b=document.createElement('span');b.className='bokeh';
+    const s=30+Math.random()*90;
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${10+Math.random()*85}%;background:${['#ffd1dc','#ffe3a3','#ffc2d1','#ffffff'][i%4]};--t:${6+Math.random()*6}s;--mx:${Math.random()*60-30}px;--my:${Math.random()*60-30}px`;
+    hero.prepend(b);
+  }
+
+  // ---- Nến số tuổi ----
   const digits=String(AGE).split('');
-  const startX=150-(digits.length-1)*22;
+  const startX=150-(digits.length-1)*24;
   $('candles').innerHTML=digits.map((d,i)=>{
-    const x=startX+i*44;
-    return `<circle cx="${x}" cy="62" r="26" fill="url(#glow)" class="flame"/>
-      <text x="${x}" y="126" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="56" fill="#ff7aa2" stroke="#fff" stroke-width="3" paint-order="stroke">${d}</text>
-      <line x1="${x}" y1="82" x2="${x}" y2="74" stroke="#4a1426" stroke-width="2"/>
-      <path class="flame" d="M${x} 52 q10 12 0 22 q-10 -10 0 -22z" fill="#ffb703"/>
-      <path class="flame" d="M${x} 60 q5 7 0 13 q-5 -6 0 -13z" fill="#fff3c4"/>
-      <circle class="smoke" cx="${x}" cy="66" r="6" fill="#bbb"/>`;
+    const x=startX+i*48;
+    return `<circle class="glow" cx="${x}" cy="62" r="30" fill="url(#glow)"/>
+      <text x="${x}" y="128" text-anchor="middle" font-family="Be Vietnam Pro,system-ui,sans-serif" font-weight="600" font-size="58" fill="#ff7aa2" stroke="#fff" stroke-width="4" paint-order="stroke">${d}</text>
+      <line x1="${x}" y1="84" x2="${x}" y2="75" stroke="#4a1426" stroke-width="2"/>
+      <path class="flame" d="M${x} 50 q11 13 0 25 q-11 -12 0 -25z" fill="#ffb703"/>
+      <path class="flame" d="M${x} 59 q5.5 8 0 15 q-5.5 -7 0 -15z" fill="#fff3c4"/>
+      <circle class="smoke" cx="${x}" cy="68" r="6" fill="#c9c0c3"/>`;
   }).join('');
 
+  // ---- Hiệu ứng rơi ----
   const shower=(n,set)=>{
     if(reduce)return;
-    const chars=set==='heart'?['❤','💗','💕']:['🎉','✨','🎈','❤','🎊'];
+    const chars=set==='heart'?['❤','💗','💕','💖']:['🎉','✨','🎈','❤','🎊','💖'];
     for(let i=0;i<n;i++){
       const s=document.createElement('span');s.className='bit';
       const d=4+Math.random()*4;
       s.textContent=chars[Math.floor(Math.random()*chars.length)];
       s.style.left=Math.random()*100+'vw';
-      s.style.fontSize=(16+Math.random()*18)+'px';
-      s.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      s.style.fontSize=(16+Math.random()*20)+'px';
+      s.style.setProperty('--dx',(Math.random()*180-90)+'px');
       s.style.setProperty('--r',(Math.random()*540-270)+'deg');
       s.style.animationDuration=d+'s';
-      s.style.animationDelay=Math.random()*1.5+'s';
+      s.style.animationDelay=Math.random()*1.4+'s';
       fx.appendChild(s);
       setTimeout(()=>s.remove(),(d+1.6)*1000);
     }
   };
 
+  // ---- Nhạc Happy Birthday (tự tổng hợp, không cần file) ----
+  let actx=null,master=null,loopT=null,playing=false;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const TUNE=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
+  const unlock=()=>{if(!AC)return null;if(!actx)actx=new AC();if(actx.state==='suspended')actx.resume();return actx};
+  const tone=(f,t,dur,vol)=>{
+    const o=actx.createOscillator(),g=actx.createGain(),end=t+Math.max(dur*1.6,.5);
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0008,end);
+    o.connect(g);g.connect(master);o.start(t);o.stop(end+.05);
+  };
+  const playOnce=()=>{
+    master=actx.createGain();master.gain.value=.9;master.connect(actx.destination);
+    const beat=.42;let t=actx.currentTime+.12;
+    for(const [m,d] of TUNE){const f=440*2**((m-69)/12);tone(f,t,d*beat,.16);tone(f*2,t,d*beat*.6,.04);t+=d*beat}
+    return t-actx.currentTime;
+  };
+  const stopMusic=()=>{
+    playing=false;clearTimeout(loopT);$('music').classList.remove('on');
+    if(master){const m=master;m.gain.setTargetAtTime(0,actx.currentTime,.05);setTimeout(()=>m.disconnect(),300);master=null}
+  };
+  const startMusic=()=>{
+    if(!unlock())return;
+    stopMusic();playing=true;$('music').classList.add('on');
+    const loop=()=>{if(!playing)return;const len=playOnce();loopT=setTimeout(loop,(len+2.2)*1000)};
+    loop();
+  };
+  $('music').addEventListener('click',()=>playing?stopMusic():startMusic());
+
+  // ---- Thổi nến ----
+  let micStop=null;
   const blowOut=()=>{
     if(hero.classList.contains('done'))return;
-    cake.classList.add('out');
+    if(micStop)micStop();
+    unlock();
+    cake.classList.remove('wind');cake.classList.add('out');
     $('wish').style.opacity=0;
     setTimeout(()=>{
       hero.classList.add('done');
       rest.classList.remove('locked');
-      shower(60,'party');
+      $('music').classList.add('show');
+      shower(70,'party');
+      startMusic();
       observe();
-    },500);
+    },550);
   };
   cake.addEventListener('click',blowOut);
   cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blowOut()}});
   $('blow').addEventListener('click',blowOut);
 
-  // Dòng thời gian
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // ---- Thổi bằng micro ----
+  $('mic').addEventListener('click',async()=>{
+    const msg=$('micMsg');
+    if(micStop)return;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='Máy này không hỗ trợ micro — chạm vào bánh để thổi nến nhé.';return}
+    const ctx=unlock();
+    try{
+      const st=await navigator.mediaDevices.getUserMedia({audio:true});
+      const src=ctx.createMediaStreamSource(st),an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);
+      const buf=new Uint8Array(an.fftSize);let hot=0,raf=0;
+      msg.textContent='Anh đang nghe… thổi thật mạnh vào micro nào! 🌬️';
+      const to=setTimeout(()=>{if(micStop)micStop();msg.textContent='Chưa nghe thấy gì — thử lại, hoặc chạm vào bánh nhé.'},20000);
+      micStop=()=>{cancelAnimationFrame(raf);clearTimeout(to);st.getTracks().forEach(t=>t.stop());src.disconnect();cake.classList.remove('wind');micStop=null};
+      const tick=()=>{
+        an.getByteTimeDomainData(buf);let s=0;
+        for(const v of buf){const x=(v-128)/128;s+=x*x}
+        const rms=Math.sqrt(s/buf.length);
+        if(rms>.18){hot++;cake.classList.add('wind')}else{hot=Math.max(0,hot-1);cake.classList.remove('wind')}
+        if(hot>10){msg.textContent='';blowOut();return}
+        raf=requestAnimationFrame(tick);
+      };
+      tick();
+    }catch(e){msg.textContent='Không mở được micro — chạm vào bánh để thổi nến nhé.'}
+  });
+
+  // ---- Dòng thời gian ----
   $('timeline').innerHTML=MEMORIES.map((m,i)=>`
     <div class="mem">
-      <figure class="pol" style="--tilt:${i%2?2.5:-2.5}deg">
+      <button class="pol" style="--tilt:${i%2?2.5:-2.5}deg" data-i="${i}" aria-label="Xem lớn: ${esc(m.title)}">
         <img src="${esc(m.img)}" alt="${esc(m.title)}">
-        <figcaption>${esc(m.cap)}</figcaption>
-      </figure>
+        <span class="cap">${esc(m.cap)}</span>
+      </button>
       <div class="story">
         <span class="date">${esc(m.date)}</span>
         <h3>${esc(m.title)}</h3>
@@ -242,22 +382,43 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
     </div>`).join('');
   document.querySelectorAll('.pol img').forEach((img,i)=>{
     img.addEventListener('error',()=>{
-      const ph=document.createElement('div');ph.className='ph';
-      ph.innerHTML='<span>📷<br>Ảnh '+(i+1)+'<br><small>sẽ thay bằng ảnh thật</small></span>';
+      const ph=document.createElement('span');ph.className='ph';
+      ph.innerHTML='<span><b>Ảnh '+(i+1)+'</b>sẽ thay bằng ảnh thật</span>';
       img.replaceWith(ph);
     });
   });
 
+  // ---- Xem ảnh lớn ----
+  const lb=$('lb'),lbimg=$('lbimg');let lastFocus=null;
+  const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+  $('timeline').addEventListener('click',e=>{
+    const b=e.target.closest('.pol');if(!b)return;
+    const img=b.querySelector('img');if(!img)return; // ảnh mẫu chưa có thì bỏ qua
+    const m=MEMORIES[+b.dataset.i];
+    lastFocus=b;lbimg.src=img.src;lbimg.alt=m.title;
+    $('lbcap').innerHTML='<b>'+esc(m.title)+'</b>'+esc(m.date);
+    lb.classList.add('open');document.body.style.overflow='hidden';$('lbx').focus();
+  });
+  lb.addEventListener('click',e=>{if(e.target!==lbimg)closeLb()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeLb()});
+
+  // ---- Hiện dần khi cuộn ----
   let io=null;
   const observe=()=>{
-    const mems=document.querySelectorAll('.mem');
-    if(!('IntersectionObserver' in window)){mems.forEach(m=>m.classList.add('in'));return}
-    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
-    mems.forEach(m=>io.observe(m));
+    const els=[...document.querySelectorAll('.mem'),$('letter')];
+    if(!('IntersectionObserver' in window)){els.forEach(m=>m.classList.add('in'));return}
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+    els.forEach(m=>io.observe(m));
   };
 
-  $('more').addEventListener('click',()=>shower(40,'heart'));
+  // ---- Tim bay ở phần kết ----
+  let r='';
+  for(let i=0;i<12;i++)r+=`<span class="rise" style="left:${(Math.random()*100).toFixed(1)}%;font-size:${(14+Math.random()*22).toFixed(0)}px;--t:${(8+Math.random()*8).toFixed(1)}s;--d:${(-Math.random()*12).toFixed(1)}s;--mx:${(Math.random()*80-40).toFixed(0)}px">❤</span>`;
+  $('rising').innerHTML=r;
+
+  $('more').addEventListener('click',()=>shower(45,'heart'));
   $('again').addEventListener('click',()=>{
+    stopMusic();
     hero.classList.remove('done');cake.classList.remove('out');$('wish').style.opacity=1;
     window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   });
