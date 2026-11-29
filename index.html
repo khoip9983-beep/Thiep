@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp Chúc Tết 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ấm áp, trang trọng, vui tươi ngày Tết
+   IDEA: một phong bao lì xì đỏ — chạm để mở, tấm thiệp trượt ra
+   PICTURE: phong bao + cành hoa đào + đèn lồng, cánh hoa rơi
+   COLOUR and TYPE: đỏ son làm nền, vàng kim hỗ trợ, hồng đào nhấn; Playfair Display + Be Vietnam Pro
+   LAYOUT: một vật thể duy nhất giữa màn hình, vừa khít điện thoại */
+:root{color-scheme:light dark;--bg:light-dark(#a3111b,#5c070d);--bg2:light-dark(#7d0b13,#3a0408);--gold:#f2c14e;--gold2:#c8912a;--peach:#ff9fb2;--paper:#fff8ec;--ink:#3b0a0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg2)}
+body{margin:0;background-attachment:fixed;background-image:radial-gradient(120% 80% at 50% 20%,var(--bg) 0%,var(--bg2) 100%);color:var(--paper);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+.pattern{position:fixed;inset:0;pointer-events:none;opacity:.09}
+.branch{position:fixed;top:-10px;left:-20px;width:min(62vw,360px);pointer-events:none}
+.lantern{position:fixed;top:0;right:max(4vw,10px);width:clamp(54px,12vw,86px);pointer-events:none;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(4deg)}}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-30px;width:14px;height:12px;background:var(--peach);border-radius:80% 10% 80% 10%;opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+main{position:relative;flex:1;width:100%;max-width:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(90px,16vh,140px) 20px 28px}
+.hint{font-size:15px;color:#ffe3b0;margin:0 0 18px;text-align:center;transition:opacity .4s}
+.stage{position:relative;width:min(84vw,330px);aspect-ratio:3/4.2;perspective:1200px}
+.env{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;border-radius:14px}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.back,.front{position:absolute;inset:0;border-radius:14px}
+.back{background:linear-gradient(160deg,#d81e2a,#a50f19);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.front{background:linear-gradient(170deg,#e0222f 0%,#b5121c 100%);clip-path:polygon(0 38%,50% 58%,100% 38%,100% 100%,0 100%);z-index:3}
+.front svg{position:absolute;inset:0;width:100%;height:100%}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#c3141f,#e3303b);clip-path:polygon(0 0,100% 0,100% 66%,50% 100%,0 66%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.3,1),z-index 0s .35s;z-index:4;border-radius:14px 14px 0 0}
+.seal{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,var(--gold) 45%,var(--gold2));display:grid;place-items:center;z-index:5;box-shadow:0 6px 14px rgba(0,0,0,.3),inset 0 -3px 0 rgba(0,0,0,.15);font:700 34px/1 "Playfair Display",serif;color:#8a0c14;transition:opacity .3s,transform .3s}
+.env:hover .seal{transform:translate(-50%,-50%) scale(1.06)}
+.card{position:absolute;left:6%;right:6%;top:6%;bottom:6%;background:var(--paper);color:var(--ink);border-radius:10px;z-index:2;padding:22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.3,.1,.2,1) .45s;box-shadow:0 10px 30px rgba(0,0,0,.25);border:2px solid var(--gold);outline:1px solid var(--gold2);outline-offset:-8px}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
+.open .card{transform:translateY(-58%);z-index:6}
+.stage{transition:margin-top .9s cubic-bezier(.3,.1,.2,1) .45s}
+.stage.open{margin-top:min(56vw,200px)}
+.open .env{cursor:default}
+.hint.hide{opacity:0}
+.card .year{font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#a3111b;letter-spacing:.02em}
+.card h1{font:italic 600 clamp(30px,8vw,38px)/1.05 "Playfair Display",serif;color:#a3111b;margin:8px 0 6px;text-wrap:balance}
+.card .sub{font:700 17px/1.2 "Playfair Display",serif;color:var(--gold2);margin:0 0 12px}
+.card p{font-size:15px;margin:0;line-height:1.6}
+.card .from{margin-top:12px;font:italic 600 16px "Playfair Display",serif;color:#7d0b13}
+.goat{width:64px;height:44px;margin-bottom:4px}
+.msg{width:100%;max-width:400px;margin-top:24px;opacity:0;transform:translateY(20px);transition:opacity .6s 1.3s,transform .6s 1.3s;text-align:center;visibility:hidden}
+.open~.msg,.msg.show{opacity:1;transform:none;visibility:visible}
+.wishes{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.wishes li{background:rgba(255,248,236,.1);border:1px solid rgba(242,193,78,.4);border-radius:10px;padding:10px 14px;font-size:15px;color:#ffeccc}
+.wishes b{color:var(--gold);font-weight:600}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--gold);background:var(--gold);color:#6d0910;font:600 15px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{font-size:13px;color:#f4b9a8;margin-top:18px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="pattern" aria-hidden="true"><defs><pattern id="p" width="56" height="56" patternUnits="userSpaceOnUse"><circle cx="28" cy="28" r="14" fill="none" stroke="#f2c14e" stroke-width="1.5"/><circle cx="0" cy="0" r="14" fill="none" stroke="#f2c14e" stroke-width="1.5"/><circle cx="56" cy="0" r="14" fill="none" stroke="#f2c14e" stroke-width="1.5"/><circle cx="0" cy="56" r="14" fill="none" stroke="#f2c14e" stroke-width="1.5"/><circle cx="56" cy="56" r="14" fill="none" stroke="#f2c14e" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+
+<svg class="branch" viewBox="0 0 360 230" aria-hidden="true">
+  <defs><g id="fl"><circle r="7" cx="0" cy="-7" fill="#ffb3c2"/><circle r="7" cx="6.7" cy="-2.2" fill="#ff9fb2"/><circle r="7" cx="4.1" cy="5.7" fill="#ffb3c2"/><circle r="7" cx="-4.1" cy="5.7" fill="#ff9fb2"/><circle r="7" cx="-6.7" cy="-2.2" fill="#ffc6d2"/><circle r="3.2" fill="#f2c14e"/></g></defs>
+  <path d="M-10 30 C60 40 110 70 170 80 S280 110 350 150" stroke="#3a1a12" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M120 68 C140 110 150 140 160 175 M220 95 C230 70 255 50 280 42 M70 44 C80 80 70 110 60 140" stroke="#3a1a12" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <use href="#fl" x="40" y="36"/><use href="#fl" x="95" y="56" transform="rotate(20 95 56)"/><use href="#fl" x="150" y="140"/><use href="#fl" x="162" y="178"/><use href="#fl" x="190" y="84"/><use href="#fl" x="250" y="52"/><use href="#fl" x="282" y="40"/><use href="#fl" x="300" y="128"/><use href="#fl" x="64" y="120"/><use href="#fl" x="230" y="104" transform="scale(.8) translate(57 26)"/><use href="#fl" x="340" y="148"/>
+  <circle cx="132" cy="96" r="4" fill="#ffc6d2"/><circle cx="268" cy="118" r="4" fill="#ffc6d2"/><circle cx="80" cy="84" r="4" fill="#ffc6d2"/>
+</svg>
+
+<svg class="lantern" viewBox="0 0 80 190" aria-hidden="true">
+  <line x1="40" y1="0" x2="40" y2="50" stroke="#f2c14e" stroke-width="2"/>
+  <rect x="26" y="48" width="28" height="8" rx="2" fill="#c8912a"/>
+  <ellipse cx="40" cy="96" rx="36" ry="42" fill="#e3212d"/>
+  <ellipse cx="40" cy="96" rx="20" ry="42" fill="none" stroke="#b5121c" stroke-width="2"/>
+  <ellipse cx="40" cy="96" rx="6" ry="42" fill="none" stroke="#b5121c" stroke-width="2"/>
+  <ellipse cx="28" cy="80" rx="8" ry="16" fill="#ff6b6b" opacity=".5"/>
+  <text x="40" y="106" text-anchor="middle" font-size="26" font-family="Playfair Display,serif" font-weight="700" fill="#f2c14e">福</text>
+  <rect x="26" y="136" width="28" height="8" rx="2" fill="#c8912a"/>
+  <path d="M32 144 v34 M36 144 v40 M40 144 v44 M44 144 v40 M48 144 v34" stroke="#f2c14e" stroke-width="1.6"/>
+</svg>
+
+<div id="petals" aria-hidden="true"></div>
+
+<main>
+  <p class="hint" id="hint">Bạn có một phong bao lì xì 🧧 Chạm để mở</p>
+  <div class="stage" id="stage">
+    <button class="env" id="env" aria-label="Mở thiệp chúc Tết">
+      <span class="back"></span>
+      <span class="card" id="card">
+        <svg class="goat" viewBox="0 0 64 44" aria-hidden="true"><ellipse cx="30" cy="26" rx="18" ry="11" fill="#fff" stroke="#c8912a" stroke-width="1.5"/><circle cx="22" cy="22" r="5" fill="#fff" stroke="#c8912a" stroke-width="1.2"/><circle cx="34" cy="20" r="6" fill="#fff" stroke="#c8912a" stroke-width="1.2"/><circle cx="50" cy="18" r="7" fill="#fff" stroke="#c8912a" stroke-width="1.5"/><path d="M47 12 q-3 -8 4 -9 M54 12 q4 -7 -1 -9" stroke="#c8912a" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="18" r="1.3" fill="#3b0a0e"/><path d="M20 35 v7 M27 36 v7 M35 36 v7 M41 35 v7" stroke="#c8912a" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="year">Xuân Đinh Mùi · 2027</span>
+        <h1>Chúc Mừng Năm Mới</h1>
+        <span class="sub">An Khang Thịnh Vượng</span>
+        <p>Năm mới chúc bạn và gia đình sức khoẻ dồi dào, vạn sự như ý, tiền vô như nước và luôn ngập tràn tiếng cười.</p>
+        <span class="from">— Gia đình Minh Anh —</span>
+      </span>
+      <span class="flap"></span>
+      <span class="front"><svg viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><path d="M8 132 h84" stroke="#f2c14e" stroke-width=".6" opacity=".7"/><text x="50" y="118" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="8" fill="#f2c14e">Lộc Xuân 2027</text></svg></span>
+      <span class="seal" aria-hidden="true">Tết</span>
+    </button>
+  </div>
+  <section class="msg" id="msg" aria-live="polite">
+    <ul class="wishes">
+      <li><b>Sức khoẻ</b> — vững như núi, bền như mùa xuân</li>
+      <li><b>Công việc</b> — thuận buồm xuôi gió, thăng tiến không ngừng</li>
+      <li><b>Gia đình</b> — sum vầy, ấm êm, trọn vẹn yêu thương</li>
+    </ul>
+    <div class="btns">
+      <button class="btn" id="more">Thêm hoa đào 🌸</button>
+      <button class="btn ghost" id="again">Xem lại</button>
+    </div>
+    <p class="note">Thiệp mẫu demo — nội dung và tên người gửi có thể thay theo ý bạn.</p>
+  </section>
+</main>
+
+<script>
+{
+  const stage=document.getElementById('stage'),env=document.getElementById('env'),petals=document.getElementById('petals'),msg=document.getElementById('msg');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const drop=n=>{
+    if(reduce)return;
+    for(let i=0;i<n;i++){
+      const p=document.createElement('span');p.className='petal';
+      const d=5+Math.random()*5;
+      p.style.left=Math.random()*100+'vw';
+      p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+      p.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      p.style.animationDuration=d+'s';
+      p.style.animationDelay=Math.random()*2+'s';
+      p.style.transform='scale('+(.6+Math.random()*.7)+')';
+      petals.appendChild(p);
+      setTimeout(()=>p.remove(),(d+2.2)*1000);
+    }
+  };
+  const open=()=>{if(stage.classList.contains('open'))return;stage.classList.add('open');document.getElementById('hint').classList.add('hide');msg.classList.add('show');env.setAttribute('aria-label','Thiệp chúc Tết đã mở');setTimeout(()=>drop(40),500)};
+  env.addEventListener('click',open);
+  document.getElementById('more').addEventListener('click',()=>drop(30));
+  document.getElementById('again').addEventListener('click',()=>{stage.classList.remove('open');document.getElementById('hint').classList.remove('hide');msg.classList.remove('show');env.setAttribute('aria-label','Mở thiệp chúc Tết');env.focus()});
+  drop(8);
+  const loop=setInterval(()=>{if(document.visibilityState==='visible')drop(3)},2500);
+}
+</script>
+</body>
+</html>
