@@ -137,7 +137,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
 .lb{position:fixed;inset:0;z-index:70;background:rgba(30,8,16,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
 .lb.open{display:flex;animation:fade .25s}
 @keyframes fade{from{opacity:0}}
-.lb img{max-width:min(92vw,900px);max-height:76vh;border:10px solid #fff;border-bottom-width:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:contain;background:#fff}
+.lb img,.lb video{max-width:min(92vw,900px);max-height:76vh;border:10px solid #fff;border-bottom-width:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:contain;background:#fff}
 .lb p{color:#ffe6ec;margin:14px 0 0;text-align:center;max-width:600px}
 .lb p b{font:700 26px "Dancing Script",cursive;color:#ff9fbb;display:block}
 .lb.single .nav{display:none}
@@ -154,6 +154,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   .letter{transform:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition-duration:.01s!important}.mem,.letter .rv{opacity:1;transform:none}}
+.lb video{background:#000}
+.lb .hide{display:none}
 </style>
 </head>
 <body>
@@ -238,6 +240,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   <button class="x" id="lbx" aria-label="Đóng">×</button>
   <button class="nav prev" id="lbprev" aria-label="Ảnh trước">‹</button>
   <img id="lbimg" alt="">
+  <video id="lbvid" class="hide" controls playsinline preload="none"></video>
   <button class="nav next" id="lbnext" aria-label="Ảnh sau">›</button>
   <p id="lbcap"></p>
 </div>
@@ -261,6 +264,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
       {src:'anh/3.jpg', pos:'50% 60%'},
       {src:'anh/3b.jpg', pos:'50% 0%'}
     ], cap:'Ba Vì', date:'Ba Vì', title:'Chuyến du lịch đầu tiên', text:'Ba Vì hôm ấy mây mù giăng kín, chẳng nhìn rõ đỉnh núi. Nhưng có em đi bên cạnh, con dốc nào cũng thấy nhẹ tênh.'},
+    {imgs:[
+      {src:'anh/cb2.jpg', pos:'50% 40%'},
+      {src:'anh/cb1.jpg', pos:'30% 50%'},
+      {src:'anh/cb3.jpg'},
+      {src:'anh/cb4.jpg', pos:'60% 50%'},
+      {video:'video/cb1.mp4', poster:'video/cb1.jpg'},
+      {video:'video/cb2.mp4', poster:'video/cb2.jpg'},
+      {video:'video/cb3.mp4', poster:'video/cb3.jpg'},
+      {video:'video/cb4.mp4', poster:'video/cb4.jpg'}
+    ], cap:'Cát Bà', date:'Cát Bà', title:'Chuyến đi xa nhất', text:'Chuyến công tác của anh ở Cát Bà bỗng thành chuyến đi đáng nhớ nhất, vì có em. Hoàng hôn trên vịnh, hai đôi chân trên cát, phố đêm lung linh đèn — chuyến đi xa nhất của hai đứa.'},
     {img:'anh/4.jpg', cap:'Bình yên', date:'Một ngày bình thường', title:'Những ngày bình yên', text:'Cùng nấu một bữa cơm, cùng xem một bộ phim — vậy là đủ.'},
     {img:'anh/5.jpg', cap:'Hôm nay', date:'Sinh nhật tuổi 25', title:'Và hôm nay', text:'Thêm một tuổi mới, và anh vẫn ở đây, bên em.'}
   ];
@@ -399,14 +412,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   // ---- Dòng thời gian ----
   const picsOf=m=>m.imgs||[{src:m.img,pos:m.pos}];
   $('timeline').innerHTML=MEMORIES.map((m,i)=>{
-    const ps=picsOf(m),multi=ps.length>1;
+    const all=picsOf(m),ps=all.filter(p=>!p.video),nv=all.length-ps.length,multi=all.length>1;
     const imgs=ps.map((p,k)=>`<img src="${esc(p.src)}" alt="${esc(m.title)}" class="${k?'':'on'}${p.fit==='contain'?' fit':''}" style="${p.pos?'object-position:'+esc(p.pos)+';':''}${p.bg?'background:'+esc(p.bg):''}">`).join('');
     return `
     <div class="mem">
       <div class="pw" style="--tilt:${i%2?2.5:-2.5}deg">
         ${multi?'<span class="sheet s1"></span><span class="sheet s2"></span>':''}
-        <button class="pol" data-i="${i}" aria-label="Xem ảnh: ${esc(m.title)}${multi?' ('+ps.length+' ảnh)':''}">
-          <span class="frame">${imgs}${multi?`<span class="count">📷 ${ps.length}</span><span class="dots">${ps.map((p,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}</span>
+        <button class="pol" data-i="${i}" aria-label="Xem ảnh: ${esc(m.title)}${multi?' ('+ps.length+' ảnh'+(nv?', '+nv+' video':'')+')':''}">
+          <span class="frame">${imgs}${multi?`<span class="count">📷 ${ps.length}${nv?' · 🎬 '+nv:''}</span>${ps.length>1?`<span class="dots">${ps.map((p,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}`:''}</span>
           <span class="cap">${esc(m.cap)}</span>
         </button>
       </div>
@@ -419,9 +432,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
 
   // Ảnh lỗi/chưa có: bỏ ảnh đó; nếu khung trống thì hiện ô chờ ảnh
   const syncFrame=(f,i)=>{
-    const ims=[...f.querySelectorAll('img')],pw=f.closest('.pw');
-    if(ims.length<2){f.querySelectorAll('.count,.dots').forEach(x=>x.remove());pw.querySelectorAll('.sheet').forEach(x=>x.remove())}
-    else{f.querySelector('.count').textContent='📷 '+ims.length;f.querySelector('.dots').innerHTML=ims.map(x=>`<i class="${x.classList.contains('on')?'on':''}"></i>`).join('')}
+    const ims=[...f.querySelectorAll('img')],pw=f.closest('.pw'),nv=picsOf(MEMORIES[i]).filter(p=>p.video).length;
+    if(ims.length+nv<2){f.querySelectorAll('.count,.dots').forEach(x=>x.remove());pw.querySelectorAll('.sheet').forEach(x=>x.remove())}
+    else{const c=f.querySelector('.count');if(c)c.textContent='📷 '+ims.length+(nv?' · 🎬 '+nv:'');const d=f.querySelector('.dots');if(d){if(ims.length<2)d.remove();else d.innerHTML=ims.map(x=>`<i class="${x.classList.contains('on')?'on':''}"></i>`).join('')}}
     if(ims.length&&!ims.some(x=>x.classList.contains('on'))){ims[0].classList.add('on');syncFrame(f,i);return}
     if(!ims.length&&!f.querySelector('.ph')){
       const ph=document.createElement('span');ph.className='ph';
@@ -445,23 +458,42 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
   },3800);
 
   // ---- Xem ảnh lớn (vuốt hoặc bấm mũi tên để chuyển ảnh) ----
-  const lb=$('lb'),lbimg=$('lbimg');let lastFocus=null,gal=[],gi=0,gm=null;
+  const lb=$('lb'),lbimg=$('lbimg'),lbvid=$('lbvid');let lastFocus=null,gal=[],gi=0,gm=null,resumeMusic=false;
   const showPic=()=>{
-    lbimg.src=gal[gi].src;lbimg.alt=gm.title;
-    $('lbcap').innerHTML='<b>'+esc(gm.title)+'</b>'+esc(gm.date)+(gal.length>1?' · '+(gi+1)+'/'+gal.length:'');
+    const it=gal[gi];
+    lbvid.pause();
+    if(it.video){
+      lbimg.classList.add('hide');lbvid.classList.remove('hide');
+      lbvid.poster=it.poster||'';lbvid.src=it.video;
+      const pr=lbvid.play();if(pr&&pr.catch)pr.catch(()=>{});
+    }else{
+      lbvid.classList.add('hide');lbvid.removeAttribute('src');lbvid.load();
+      lbimg.classList.remove('hide');lbimg.src=it.src;lbimg.alt=gm.title;
+    }
+    $('lbcap').innerHTML='<b>'+esc(gm.title)+'</b>'+esc(gm.date)+(gal.length>1?' · '+(gi+1)+'/'+gal.length:'')+(it.video?' · 🎬':'');
   };
+  lbvid.addEventListener('play',()=>{if(playing){resumeMusic=true;stopMusic()}});
   const step=d=>{if(gal.length<2)return;gi=(gi+d+gal.length)%gal.length;showPic()};
-  const closeLb=()=>{lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+  const closeLb=()=>{
+    lbvid.pause();lbvid.removeAttribute('src');lbvid.load();
+    lb.classList.remove('open');document.body.style.overflow='';
+    if(resumeMusic){resumeMusic=false;startMusic()}
+    if(lastFocus)lastFocus.focus();
+  };
   $('timeline').addEventListener('click',e=>{
     const b=e.target.closest('.pol');if(!b)return;
-    const ims=[...b.querySelectorAll('img')];if(!ims.length)return; // chưa có ảnh thật thì bỏ qua
-    gal=ims;gm=MEMORIES[+b.dataset.i];gi=Math.max(0,ims.findIndex(x=>x.classList.contains('on')));
-    lastFocus=b;lb.classList.toggle('single',ims.length<2);showPic();
+    const m=MEMORIES[+b.dataset.i];
+    const ims=[...b.querySelectorAll('img')];
+    const vids=picsOf(m).filter(p=>p.video);
+    if(!ims.length&&!vids.length)return; // chưa có ảnh thật thì bỏ qua
+    gal=[...ims.map(x=>({src:x.src})),...vids];gm=m;
+    gi=Math.max(0,ims.findIndex(x=>x.classList.contains('on')));
+    lastFocus=b;lb.classList.toggle('single',gal.length<2);showPic();
     lb.classList.add('open');document.body.style.overflow='hidden';$('lbx').focus();
   });
   $('lbprev').addEventListener('click',()=>step(-1));
   $('lbnext').addEventListener('click',()=>step(1));
-  lb.addEventListener('click',e=>{if(e.target===lbimg||e.target.closest('.nav'))return;closeLb()});
+  lb.addEventListener('click',e=>{if(e.target===lbimg||e.target===lbvid||e.target.closest('.nav'))return;closeLb()});
   let tx=null;
   lb.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX},{passive:true});
   lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>45)step(dx<0?1:-1)});
