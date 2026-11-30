@@ -100,7 +100,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
 .sheet.s2{transform:rotate(calc(var(--tilt) - 4deg)) translate(-8px,8px)}
 .frame{position:relative;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#f4dbe2}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
-.frame img.on{opacity:1}
+.frame img.on{opacity:1;z-index:1}
+.frame img.prev{opacity:1;transition:none}
 .frame img.fit{object-fit:contain}
 .count{position:absolute;top:10px;right:10px;z-index:2;background:rgba(40,10,20,.6);color:#fff;font:600 12px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:6px 10px;border-radius:999px}
 .dots{position:absolute;left:0;right:0;bottom:10px;z-index:2;display:flex;justify-content:center;gap:6px}
@@ -252,7 +253,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
       {src:'anh/1b.jpg', fit:'contain', bg:'#e3e9f1'},
       {src:'anh/1c.jpg', pos:'50% 62%'}
     ], cap:'Lần đầu', date:'Tháng 12 · 2025', title:'Lần đầu gặp nhau', text:'Hôm ấy anh chẳng nhớ trời nắng hay mưa, chỉ nhớ nụ cười của em.'},
-    {img:'anh/2.jpg', cap:'Buổi hẹn đầu', date:'Vài tuần sau', title:'Buổi hẹn hò đầu tiên', text:'Anh hồi hộp đến mức gọi nhầm món, còn em thì cười suốt buổi.'},
+    {imgs:[
+      {src:'anh/2.jpg', pos:'50% 68%'},
+      {src:'anh/2b.jpg', pos:'50% 28%'}
+    ], cap:'Nắm tay', date:'Đêm pháo hoa', title:'Lần đầu nắm tay', text:'Pháo hoa rực sáng cả mặt hồ, nhưng điều anh nhớ nhất đêm ấy là bàn tay em nằm gọn trong tay anh.'},
     {img:'anh/3.jpg', cap:'Đi chơi xa', date:'Chuyến đi đầu tiên', title:'Lần đầu đi xa cùng nhau', text:'Đi đâu không quan trọng, quan trọng là có em ngồi phía sau.'},
     {img:'anh/4.jpg', cap:'Bình yên', date:'Một ngày bình thường', title:'Những ngày bình yên', text:'Cùng nấu một bữa cơm, cùng xem một bộ phim — vậy là đủ.'},
     {img:'anh/5.jpg', cap:'Hôm nay', date:'Sinh nhật tuổi 25', title:'Và hôm nay', text:'Thêm một tuổi mới, và anh vẫn ở đây, bên em.'}
@@ -432,7 +436,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
     document.querySelectorAll('.frame').forEach(f=>{
       const ims=[...f.querySelectorAll('img')];if(ims.length<2)return;
       let k=ims.findIndex(x=>x.classList.contains('on'));
-      ims[k].classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');
+      const old=ims[k];old.classList.add('prev');old.classList.remove('on');k=(k+1)%ims.length;ims[k].classList.add('on');setTimeout(()=>old.classList.remove('prev'),1200);
       f.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===k));
     });
   },3800);
