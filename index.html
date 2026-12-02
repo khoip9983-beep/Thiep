@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinh nhật Quỳnh 🎂</title>
 <meta name="theme-color" content="#ffe8ee">
+<meta name="color-scheme" content="light only">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://khoip9983-beep.github.io/Thiep/">
 <meta property="og:title" content="Chúc mừng sinh nhật Quỳnh 🎂">
@@ -23,11 +24,11 @@
    PICTURE: bánh kem hai tầng với nến số tuổi dưới dây cờ; sau đó các tấm polaroid kẹp trên sợi dây tim
    COLOUR and TYPE: hồng phấn làm nền, đỏ dâu chủ đạo, vàng ánh nến nhấn; Dancing Script + Be Vietnam Pro
    LAYOUT: màn đầu là bánh kem; cuộn xuống: thư tay, dòng thời gian ảnh, lời kết */
-:root{color-scheme:light dark;--bg:light-dark(#fff0f3,#260d16);--bg2:light-dark(#ffe1e8,#35111f);--ink:light-dark(#4a1426,#ffe6ec);--soft:light-dark(#8a4a5c,#e3b3c1);--berry:light-dark(#c2245a,#ff6f98);--gold:#ffb703;--paper:light-dark(#fffaf6,#3a1825);--line:light-dark(#f3c3cf,#5e2a3e);--shadow:light-dark(rgba(120,30,60,.14),rgba(0,0,0,.45))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff0f3;--bg2:#ffe1e8;--ink:#4a1426;--soft:#8a4a5c;--berry:#c2245a;--gold:#ffb703;--paper:#fffaf6;--line:#f3c3cf;--shadow:rgba(120,30,60,.14)}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .band{padding:clamp(48px,8vw,96px) max(5vw,18px)}
 .wrap{max-width:760px;margin:0 auto}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
@@ -35,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam P
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 
 /* ===== Màn mở đầu ===== */
-.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:90px 18px 40px;background:radial-gradient(80% 55% at 50% 38%,var(--bg2),var(--bg))}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:90px 18px 40px;background:radial-gradient(80% 55% at 50% 38%,var(--bg2),var(--bg))}
 .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:drift var(--t) ease-in-out infinite alternate;pointer-events:none}
 @keyframes drift{to{transform:translate(var(--mx),var(--my))}}
 .bunting{position:absolute;top:0;left:0;width:100%;height:84px;pointer-events:none}
